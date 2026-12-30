@@ -59,15 +59,15 @@
 
   /* ---------- page index tabs(萬寶隆週報板型) ---------- */
   .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:22px 0 0;padding-top:8px;border-bottom:3px solid var(--green);background:var(--bg)}
-  @media (min-width:721px){.tabs{position:sticky;top:0;z-index:20}}
+  @media (min-width:721px){.tabs{position:sticky;top:var(--views-h);z-index:20}}
   .tab{background:var(--surface);border:1px solid var(--line);border-bottom:none;padding:10px 13px;font-size:15px;font-weight:700;
     color:var(--ink-2);cursor:pointer;border-radius:6px 6px 0 0;text-decoration:none;line-height:1.3;white-space:nowrap}
   .tab:hover{color:var(--green)}
   .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
   .tab i{font-style:normal;font-size:14px;opacity:.85;margin-right:5px}
   @media (max-width:720px){.tab{padding:8px 12px;font-size:14px}}
-  section{scroll-margin-top:92px}
-  @media (max-width:720px){section{scroll-margin-top:12px}}
+  section{scroll-margin-top:calc(92px + var(--views-h))}
+  @media (max-width:720px){section{scroll-margin-top:calc(12px + var(--views-h))}}
 
   /* ---------- sections ---------- */
   section{margin-top:44px}
@@ -190,12 +190,49 @@
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
     font-size:14px;color:var(--ink-3)}
+
+  /* ---------- 頂部分頁切換 ---------- */
+  :root{--views-h:60px}
+  .views{position:sticky;top:0;z-index:30;height:var(--views-h);display:flex;align-items:center;gap:8px;
+    background:var(--bg);margin:-56px 0 20px}
+  @media (max-width:720px){.views{margin:-36px 0 14px}}
+  .views a{display:block;padding:9px 18px;font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap;
+    text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:8px}
+  .views a.views-on{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* ---------- 建議主題參考 ---------- */
+  .tp-rules{list-style:disc;padding-left:20px;font-size:15px;color:var(--ink-2)}
+  .tp-rules li+li{margin-top:4px}
+  .tp-dates-title{font-size:14px;letter-spacing:.12em;color:var(--green);font-weight:700;margin:20px 0 8px}
+  .tp-dates{display:flex;flex-wrap:wrap;gap:8px}
+  .tp-date{font-size:14px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+    border-radius:99px;padding:3px 12px;white-space:nowrap}
+  .tp-when{font-size:14px;color:var(--ink-3);margin:-12px 0 8px}
+  .tp-h3{font-size:19px;font-weight:700;line-height:1.4;color:var(--green-deep);margin:26px 0 4px}
+  .tp-list{list-style:none;border-bottom:1px solid var(--line)}
+  .tp-item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .tp-no{font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:700;color:var(--green);
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tp-body{overflow-wrap:anywhere}
+  .tp-title{font-size:16px;font-weight:700}
+  .tp-tag{display:inline-block;font-size:14px;font-weight:700;line-height:1.5;border-radius:6px;
+    padding:0 8px;margin-right:6px;white-space:nowrap}
+  .tp-new{background:var(--rose-soft);color:var(--rose)}
+  .tp-novice{background:var(--green-soft);color:var(--green-deep)}
+  .tp-desc{font-size:15px;color:var(--ink-2);margin-top:4px}
+  .tp-where{font-size:14px;color:var(--ink-3);margin-top:4px}
 </style>
 </head>
 <body>
 
 <div class="page">
 
+  <nav class="views">
+    <a class="views-on" href="#report">廣告月報</a>
+    <a href="#topics">建議主題參考</a>
+  </nav>
+
+<main id="view-report">
   <header class="rept-head">
     <div class="eyebrow">META 廣告成效報告</div>
     <h1>AVANT GOLF × Rose<br>十二月廣告投放成果</h1>
@@ -540,6 +577,326 @@
     <div>Orderdan 簡單營銷 × AVANT GOLF</div>
     <div>資料來源:Meta 廣告管理員・統計至 2026/12/20(2026/12/22 更新)</div>
   </footer>
+</main>
+
+<main id="view-topics" hidden>
+  <header class="rept-head">
+    <div class="eyebrow">短影音企劃</div>
+    <h1>AVANT GOLF × Rose<br>一到三月建議主題參考</h1>
+    <div class="head-sub">新提案 12 支，加上企劃表上還沒拍的 40 支</div>
+    <div class="head-meta">
+      <div>適用期間<b>2027/01 – 03</b></div>
+      <div>整理日期<b>2026/12/30</b></div>
+      <div>選項<b>52 支</b></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tp-tabs" role="tablist">
+    <a class="tab on" href="#tp-1">一月</a>
+    <a class="tab" href="#tp-2">二月</a>
+    <a class="tab" href="#tp-3">三月</a>
+    <a class="tab" href="#tp-4">隨時可拍</a>
+    <a class="tab" href="#tp-5">其他檔期</a>
+  </nav>
+
+  <section id="tp-0">
+    <ul class="tp-rules">
+      <li>編號開頭是月份：1 是一月、2 是二月、3 是三月；4 是隨時可拍，5 是檔期不在這三個月。</li>
+      <li>想拍哪幾支，把編號回覆給我們就可以。</li>
+      <li>標「新手」的是新手向主題，建議每個月至少排一支。</li>
+    </ul>
+    <div class="tp-dates-title">一到三月檔期</div>
+    <div class="tp-dates">
+      <span class="tp-date">尾牙 1/23</span>
+      <span class="tp-date">春節連假 2/4 – 2/10</span>
+      <span class="tp-date">情人節 2/14</span>
+      <span class="tp-date">元宵 2/20</span>
+      <span class="tp-date">228 連假 2/27 – 3/1</span>
+      <span class="tp-date">婦女節 3/8</span>
+    </div>
+  </section>
+
+  <section id="tp-1">
+    <div class="sec-tag">01</div>
+    <h2>一月</h2>
+    <p class="tp-when">元旦、尾牙 1/23、農曆年前；冬天早場</p>
+    <h3 class="tp-h3">新提案</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">1-1</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>第一次下球場（下集）：打完十八洞之後</div>
+        <div class="tp-desc">接 12/27 那支「球袋要放哪裡」。從收桿開始：跟桿弟點球桿、沖澡、櫃檯結帳、領球袋，Rose 自己每次怎麼走。</div>
+        <div class="tp-where">Rose 帳號・球場（流程現場確認）</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-2</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>第一次去練習場：從櫃檯到打位</div>
+        <div class="tp-desc">新年想開始學的人，Rose 帶著走一次櫃檯、買球、選打位。可以跟 4-1「第一次去練習場，包包裡帶的就這幾樣」同一趟拍。</div>
+        <div class="tp-where">Rose 帳號・練習場</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-3</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span>2026 我走過的球場：年前回顧</div>
+        <div class="tp-desc">用今年球場開箱的既有畫面剪，一座球場留一個畫面，不排名、不比較。農曆年前發。</div>
+        <div class="tp-where">Rose 帳號・既有畫面剪輯，不必新拍</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-4</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span>過年下場，我身上放一點紅</div>
+        <div class="tp-desc">新年配色的球場穿搭，紅色單品擇一，品項以門市現貨為準。一月底發。</div>
+        <div class="tp-where">兩個帳號共用・門市或球場</div></div></li>
+    </ul>
+    <h3 class="tp-h3">企劃表上還沒拍的</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">1-5</div><div class="tp-body">
+        <div class="tp-title">新年第一場球：用新的 Logo 球開球，袋裡多一個保溫瓶</div>
+        <div class="tp-desc">想為新年第一場球備一份球友禮的人，多一組球加保溫瓶的搭配。</div>
+        <div class="tp-where">Rose 帳號・檔期：跨年</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-6</div><div class="tp-body">
+        <div class="tp-title">尾牙抽獎與員工禮：球與保溫瓶擺上抽獎桌</div>
+        <div class="tp-desc">籌備尾牙、為抽獎與員工禮傷腦筋的人，多一組球加保溫瓶的獎品想法。</div>
+        <div class="tp-where">Rose 帳號・檔期：尾牙（1/23）</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-7</div><div class="tp-body">
+        <div class="tp-title">春節拜年的提袋裡：Logo 球與保溫瓶</div>
+        <div class="tp-desc">春節要拜年、想帶一份和球有關伴手禮的人，多一組兩樣的選擇。</div>
+        <div class="tp-where">Rose 帳號・檔期：春節（2/6 初一）</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-8</div><div class="tp-body">
+        <div class="tp-title">冬天早班開球，前一晚我放進車裡的幾樣東西</div>
+        <div class="tp-desc">冬天要早班開球、想把前一晚的準備備齊的球友，多一份車上與球袋物件的清單可以對照。</div>
+        <div class="tp-where">Rose 帳號・冬天題，一、二月都適合</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-9</div><div class="tp-body">
+        <div class="tp-title">出門前看氣溫與風，我怎麼決定多帶哪一件</div>
+        <div class="tp-desc">秋冬每天溫差不一樣，出門前拿不定外套要不要帶的球友，多一個判斷的參考。</div>
+        <div class="tp-where">Rose 帳號・冬天題，一、二月都適合</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-10</div><div class="tp-body">
+        <div class="tp-title">秋冬下場，我穿外套和背心揮桿的樣子</div>
+        <div class="tp-desc">想在秋冬穿外套或背心下場的球友，知道上身揮桿時手臂與肩膀的活動空間長什麼樣。</div>
+        <div class="tp-where">Rose 帳號・冬天題，一、二月都適合</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-11</div><div class="tp-body">
+        <div class="tp-title">秋冬球袋裡，我多放的保暖小物</div>
+        <div class="tp-desc">秋冬下場怕冷的球友，多幾個球袋裡可以放的保暖小物想法，其中一樣是隨行保溫瓶。</div>
+        <div class="tp-where">Rose 帳號・冬天題，一、二月都適合</div></div></li>
+      <li class="tp-item"><div class="tp-no">1-12</div><div class="tp-body">
+        <div class="tp-title">冬天打球，我的手怎麼保暖</div>
+        <div class="tp-desc">冬天早班開球、等開球時手容易冷的球友，多一種保暖作法可以參考。</div>
+        <div class="tp-where">Rose 帳號・冬天題，一、二月都適合</div></div></li>
+    </ul>
+  </section>
+
+  <section id="tp-2">
+    <div class="sec-tag">02</div>
+    <h2>二月</h2>
+    <p class="tp-when">春節連假 2/4 – 2/10、情人節 2/14、元宵 2/20、228 連假</p>
+    <h3 class="tp-h3">新提案</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">2-1</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>過年帶家人第一次進模擬器</div>
+        <div class="tp-desc">春節連假，沒打過球的爸媽或小孩在室內第一次揮桿。〔春節營業時間待總監確認〕</div>
+        <div class="tp-where">兩個帳號共用・門市模擬器</div></div></li>
+      <li class="tp-item"><div class="tp-no">2-2</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>元宵猜燈謎：小鳥、老鷹、柏忌是什麼</div>
+        <div class="tp-desc">2/20 元宵。用猜謎帶三個計分名詞，片內自問自答。</div>
+        <div class="tp-where">Rose 帳號・門市或球場</div></div></li>
+      <li class="tp-item"><div class="tp-no">2-3</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>第一次跟桿弟打球，我會先說的一句話</div>
+        <div class="tp-desc">接 12/16 電子桿弟那則「不好意思一直問桿弟」。Rose 自己怎麼開口、怎麼配合。</div>
+        <div class="tp-where">Rose 帳號・球場</div></div></li>
+      <li class="tp-item"><div class="tp-no">2-4</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span>過年吃太多？我去球場走十八洞</div>
+        <div class="tp-desc">一場球走多少步，手錶現場量。連假中或剛收假發。</div>
+        <div class="tp-where">Rose 帳號・球場</div></div></li>
+    </ul>
+    <h3 class="tp-h3">企劃表上還沒拍的</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">2-5</div><div class="tp-body">
+        <div class="tp-title">西洋情人節：給一起打球的那個人</div>
+        <div class="tp-desc">想送一起打球的另一半一份禮物的人，多一組球加保溫瓶的搭配。</div>
+        <div class="tp-where">Rose 帳號・檔期：西洋情人節（2/14）</div></div></li>
+    </ul>
+  </section>
+
+  <section id="tp-3">
+    <div class="sec-tag">03</div>
+    <h2>三月</h2>
+    <p class="tp-when">婦女節 3/8、天氣回暖</p>
+    <h3 class="tp-h3">新提案</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">3-1</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>女生剛開始學球，我當初擔心的三件事</div>
+        <div class="tp-desc">婦女節前後。Rose 講自己起步時擔心什麼、後來怎麼過。〔三件事請總監填〕</div>
+        <div class="tp-where">Rose 帳號・門市或球場</div></div></li>
+      <li class="tp-item"><div class="tp-no">3-2</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>第一次訂場：開球時間我怎麼約</div>
+        <div class="tp-desc">新手下場系列最前面一步：幾個人一組、早場還是午場、提前多久。各球場規定不同，講自己的習慣。</div>
+        <div class="tp-where">Rose 帳號・車上（自己開車，固定機位）</div></div></li>
+      <li class="tp-item"><div class="tp-no">3-3</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span><span class="tp-tag tp-novice">新手</span>第一次下場前，先在模擬器把一洞走完</div>
+        <div class="tp-desc">用模擬器的下場模式，把開球、球道、果嶺、推桿的順序走一遍。</div>
+        <div class="tp-where">兩個帳號共用・門市模擬器</div></div></li>
+      <li class="tp-item"><div class="tp-no">3-4</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-new">新提案</span>春天太陽回來了：球袋裡的防曬三件</div>
+        <div class="tp-desc">三月回暖，帽、袖套、防曬這類配件，品項以門市現貨為準。</div>
+        <div class="tp-where">兩個帳號共用・門市桌面</div></div></li>
+    </ul>
+    <h3 class="tp-h3">企劃表上還沒拍的</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">3-5</div><div class="tp-body">
+        <div class="tp-title">三八婦女節：送女球友與女同事一個隨行保溫瓶</div>
+        <div class="tp-desc">想在三八婦女節送女球友或女同事一份心意的人，多一個隨行保溫瓶的選擇。</div>
+        <div class="tp-where">Rose 帳號・檔期：三八婦女節（3/8）</div></div></li>
+    </ul>
+  </section>
+
+  <section id="tp-4">
+    <div class="sec-tag">04</div>
+    <h2>隨時可拍</h2>
+    <p class="tp-when">企劃表上還沒拍、不分月份的主題</p>
+    <h3 class="tp-h3">新手入門</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-1</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>第一次去練習場，包包裡帶的就這幾樣</div>
+        <div class="tp-desc">準備第一次去練習場、還在想包包裡該裝什麼的人，多一份可以對照的清單。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-2</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>剛開始練球，手上那幾支桿</div>
+        <div class="tp-desc">剛開始練球、對桿種好奇的人，知道剛開始練的人手上常見哪幾支。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-3</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>第一套球桿，半套還是全套</div>
+        <div class="tp-desc">準備買第一套球桿的人，知道半套與整套各常見幾支，拿去對照自己的預算與計畫。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-4</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>新手配備，哪些現在買、哪些之後再添</div>
+        <div class="tp-desc">準備添購新手配備的人，把清單分成「現在買」與「之後再添」兩疊，預算好排。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-5</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>門市配好的一套新手入門組，裡面有什麼</div>
+        <div class="tp-desc">想一次備齊入門配備的人，在門市一次看到整套擺出來，知道有哪些品項。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-6</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>〔合作品牌〕入門款開箱</div>
+        <div class="tp-desc">對入門款商品好奇的人，知道這款開箱後的樣子與適合的使用情境。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-7</div><div class="tp-body">
+        <div class="tp-title"><span class="tp-tag tp-novice">新手</span>碳纖維‧鐵桿‧差在哪</div>
+        <div class="tp-desc">新手選桿常聽到「碳纖維」「鐵桿」卻不懂差在哪，實際講給你聽</div>
+        <div class="tp-where">品牌帳號・練習場</div></div></li>
+    </ul>
+    <h3 class="tp-h3">客製禮品</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-8</div><div class="tp-body">
+        <div class="tp-title">球友生日：卡片旁邊的客製 Logo 球</div>
+        <div class="tp-desc">球友生日要送禮、想送和球有關的東西的人，多一個選項。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-9</div><div class="tp-body">
+        <div class="tp-title">送客戶的禮：球上有公司 Logo</div>
+        <div class="tp-desc">想送客戶一份有公司 Logo 的禮物、又想和打球話題搭上的人，多一個選項。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-10</div><div class="tp-body">
+        <div class="tp-title">球隊月例賽的獎品與參加禮：有球隊 Logo 的球</div>
+        <div class="tp-desc">負責籌辦球隊或球敘月例賽、在想獎品與參加禮的人，多一個選項。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-11</div><div class="tp-body">
+        <div class="tp-title">一桿進洞紀念球：送給同組球友</div>
+        <div class="tp-desc">想在一桿進洞那天留下紀念、送同組球友的人，多一個訂製紀念球的想法。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-12</div><div class="tp-body">
+        <div class="tp-title">送剛開始學球的朋友：一份入門禮</div>
+        <div class="tp-desc">想送剛開始學球的朋友一份入門禮的人，多一組球加保溫瓶的搭配。</div>
+        <div class="tp-where">兩個帳號共用</div></div></li>
+    </ul>
+    <h3 class="tp-h3">用具與模擬器</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-13</div><div class="tp-body">
+        <div class="tp-title">高爾夫球怎麼挑：店長攤開三盒球</div>
+        <div class="tp-desc">買球只看價錢的人，知道球的差別在哪、自己該拿哪一盒</div>
+        <div class="tp-where">品牌帳號・門市櫃台</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-14</div><div class="tp-body">
+        <div class="tp-title">腳架袋開袋：一個球袋有幾個口袋</div>
+        <div class="tp-desc">想買球袋卻只看外觀的人，看懂口袋配置與背起來的重量</div>
+        <div class="tp-where">品牌帳號・門市</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-15</div><div class="tp-body">
+        <div class="tp-title">異業合作：提拉皮斯學員的第一次揮桿〔合作對象待確認〕</div>
+        <div class="tp-desc">有運動習慣但沒碰過高爾夫的人，看到同樣背景的人第一次揮桿的樣子</div>
+        <div class="tp-where">品牌帳號・門市模擬器</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-16</div><div class="tp-body">
+        <div class="tp-title">異業合作：部門聚會改在模擬器〔包場方案待確認〕</div>
+        <div class="tp-desc">負責辦公司聚會的人，多一個不用曬太陽、沒打過也能玩的選項</div>
+        <div class="tp-where">品牌帳號・門市模擬器</div></div></li>
+    </ul>
+    <h3 class="tp-h3">球場與心情</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-17</div><div class="tp-body">
+        <div class="tp-title">打球讓我學會慢下來</div>
+        <div class="tp-desc">生活節奏很快的人，看到一項運動怎麼把人拉慢</div>
+        <div class="tp-where">Rose 帳號・球場</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-18</div><div class="tp-body">
+        <div class="tp-title">下雨天不能下場，我都去哪</div>
+        <div class="tp-desc">被天氣打亂球約的人，看 Rose 的雨天替代方案</div>
+        <div class="tp-where">Rose 帳號・戶外雨景→店內模擬器</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-19</div><div class="tp-body">
+        <div class="tp-title">開球前那口氣，是提拉皮斯課帶給我的</div>
+        <div class="tp-desc">站上發球台會緊張的人，看 Rose 怎麼用一口氣讓肩膀放下來</div>
+        <div class="tp-where">Rose 帳號・球場發球台＋提拉皮斯教室</div></div></li>
+    </ul>
+    <h3 class="tp-h3">車上聊</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-20</div><div class="tp-body">
+        <div class="tp-title">受邀打球前，我會先問主辦的幾件事</div>
+        <div class="tp-desc">第一次被約球敘的人，知道事前問什麼到場才不慌；接球場禮儀系列。</div>
+        <div class="tp-where">Rose 帳號・車內（自駕）</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-21</div><div class="tp-body">
+        <div class="tp-title">送貨路上：這週客人問我最多的一件事</div>
+        <div class="tp-desc">從店家日常聽到真實客人的疑問與 Rose 的做法；每週一題，可系列化。</div>
+        <div class="tp-where">Rose 帳號・車內（自駕，送貨途中）</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-22</div><div class="tp-body">
+        <div class="tp-title">打完球回家的車上，今天我最想記住的一桿</div>
+        <div class="tp-desc">看一場球怎麼用一桿好球收尾，而不是記著失誤。</div>
+        <div class="tp-where">Rose 帳號・車內（自駕，回程）</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-23</div><div class="tp-body">
+        <div class="tp-title">去廠商拿貨的路上：這季我自己最想穿的那幾件</div>
+        <div class="tp-desc">用採購視角預告新品：Rose 看型錄時先圈起來的那幾件、為什麼，哪一件打算下場先穿。</div>
+        <div class="tp-where">Rose 帳號・車內（自駕，去廠商途中）</div></div></li>
+    </ul>
+    <h3 class="tp-h3">在家</h3>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">4-24</div><div class="tp-body">
+        <div class="tp-title">前一天晚上，我怎麼決定明天穿什麼</div>
+        <div class="tp-desc">從「明天是什麼場合」倒推一整套從頭到腳，含髮型，解決打球前的穿搭猶豫。</div>
+        <div class="tp-where">Rose 帳號・居家衣櫃前</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-25</div><div class="tp-body">
+        <div class="tp-title">打完球那晚，我的球具小儀式</div>
+        <div class="tp-desc">球具保養的日常版，看得輕鬆、照得了做。</div>
+        <div class="tp-where">Rose 帳號・居家桌面（俯拍）</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-26</div><div class="tp-body">
+        <div class="tp-title">晚上在家看巡迴賽，我看的不是球技</div>
+        <div class="tp-desc">雜談類，用另一個角度看比賽（節奏、穿搭、禮儀），低門檻入口。</div>
+        <div class="tp-where">Rose 帳號・居家沙發</div></div></li>
+      <li class="tp-item"><div class="tp-no">4-27</div><div class="tp-body">
+        <div class="tp-title">睡前回看自己的揮桿影片，我的通盤檢討</div>
+        <div class="tp-desc">看 Rose 怎麼用手機影片把一次揮桿從頭到尾看一遍（站位、上桿、下桿、收桿、節奏），整理出明天要練的順序。</div>
+        <div class="tp-where">Rose 帳號・居家床邊或沙發</div></div></li>
+    </ul>
+  </section>
+
+  <section id="tp-5">
+    <div class="sec-tag">05</div>
+    <h2>其他檔期</h2>
+    <p class="tp-when">企劃表上還沒拍、檔期不在一到三月的主題，先留著</p>
+    <ul class="tp-list">
+      <li class="tp-item"><div class="tp-no">5-1</div><div class="tp-body">
+        <div class="tp-title">聖誕節球友交換禮物：我包的是客製 Logo 球</div>
+        <div class="tp-desc">球友聚會要交換禮物、想送和球有關的東西的人，多一個選項。</div>
+        <div class="tp-where">Rose 帳號・檔期：聖誕節（已過）</div></div></li>
+      <li class="tp-item"><div class="tp-no">5-2</div><div class="tp-body">
+        <div class="tp-title">母親節：媽媽的運動小包裡多一個保溫瓶</div>
+        <div class="tp-desc">母親節想送禮給愛運動的媽媽的人，多一個隨行保溫瓶的選擇。</div>
+        <div class="tp-where">Rose 帳號・檔期：母親節（五月）</div></div></li>
+      <li class="tp-item"><div class="tp-no">5-3</div><div class="tp-body">
+        <div class="tp-title">秋天天黑得早：下班後的模擬器九洞</div>
+        <div class="tp-desc">入秋後下班球場已經天黑的人，知道室內還有一個地方能打完九洞</div>
+        <div class="tp-where">品牌帳號・門市模擬器（傍晚拍）・秋天題</div></div></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>簡Dan營銷 × AVANT GOLF</div>
+    <div>主題來源：短影音拍攝企劃表與一到三月新提案・2026/12/30 整理</div>
+  </footer>
+</main>
 </div>
 
 <script>
@@ -594,7 +951,7 @@
   var tabs=[].slice.call(document.querySelectorAll('#tabs .tab'));
   var secs=tabs.map(function(t){return document.querySelector(t.getAttribute('href'));});
   function pick(){
-    var y=window.scrollY+120,idx=0;
+    var y=window.scrollY+120+document.querySelector('.views').offsetHeight,idx=0;
     for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i;}
     if(window.innerHeight+window.scrollY>=document.body.offsetHeight-2)idx=secs.length-1;
     tabs.forEach(function(t,i){t.classList.toggle('on',i===idx);});
@@ -602,6 +959,36 @@
   window.addEventListener('scroll',pick,{passive:true});
   window.addEventListener('load',pick);
   pick();
+})();
+
+(function(){
+  var report=document.getElementById('view-report'),topics=document.getElementById('view-topics');
+  var links=[].slice.call(document.querySelectorAll('.views a'));
+  var tabs=[].slice.call(document.querySelectorAll('#tp-tabs .tab'));
+  var secs=tabs.map(function(t){return document.querySelector(t.getAttribute('href'));});
+  function pick(){
+    if(topics.hidden)return;
+    var y=window.scrollY+120+document.querySelector('.views').offsetHeight,idx=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i;}
+    if(window.innerHeight+window.scrollY>=document.body.offsetHeight-2)idx=secs.length-1;
+    tabs.forEach(function(t,i){t.classList.toggle('on',i===idx);});
+  }
+  function route(){
+    var h=location.hash,isTopics=h==='#topics'||h.indexOf('#tp-')===0;
+    report.hidden=isTopics;topics.hidden=!isTopics;
+    links.forEach(function(a){a.classList.toggle('views-on',(a.getAttribute('href')==='#topics')===isTopics);});
+    var target=/^#(s|tp-)\d+$/.test(h)?document.getElementById(h.slice(1)):null;
+    if(target)target.scrollIntoView();
+    else if(h==='#report'||h==='#topics')window.scrollTo(0,0);
+    window.dispatchEvent(new Event('scroll'));
+  }
+  links.forEach(function(a){a.addEventListener('click',function(){
+    if(location.hash===a.getAttribute('href'))window.scrollTo(0,0);
+  });});
+  window.addEventListener('hashchange',route);
+  window.addEventListener('scroll',pick,{passive:true});
+  window.addEventListener('load',pick);
+  route();
 })();
 </script>
 
